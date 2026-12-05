@@ -1,74 +1,59 @@
-# Nice Cursor (editável)
+# Nice Cursor
 
-Lib de cursor customizado para HaxeFlixel / OpenFL.
+A lightweight custom cursor library for HaxeFlixel and OpenFL games. It provides
+several built-in cursor styles and optional HaxeUI support.
 
-## Como trocar as imagens dos cursores
+![Built-in cursor styles](./_art/cursores.png)
 
-### Jeito 1 — mais fácil
-Substitua os PNGs em:
+## Installation
 
-```
-assets/images/cursor/
-  default.png
-  pointer.png
-  grabbing.png
-  cross.png
-  text-field.png
-  loading.png
+Install the library with Haxelib:
+
+```sh
+haxelib install nice-cursor
 ```
 
-### Jeito 2 — editar os paths
-Abra `cursor/config/CursorConstants.hx` e mude o campo `graphic` de cada config.
+Then include the library in your HaxeFlixel project's `Project.xml` or equivalent
+build configuration file:
 
-### Jeito 3 — em runtime (qualquer imagem)
-```haxe
-// sobrescreve um estilo existente
-Cursor.setCustomConfig(CursorStyle.Pointer, {
-    graphic: "assets/meu-jogo/cursor-legal.png",
-    color: 0xFFFFFFFF,
-    scale: 1.5,
-    xOffset: 0,
-    yOffset: 0
-});
-Cursor.cursorStyle = CursorStyle.Pointer;
-
-// ou carrega qualquer imagem na hora (sem CursorStyle)
-Cursor.loadCustom({
-    graphic: "assets/images/outro-cursor.png",
-    scale: 1,
-    xOffset: 2,
-    yOffset: 2
-});
+```xml
+<haxelib name="nice-cursor" />
 ```
 
-## Uso básico
+## Usage
+
+Import `Cursor` and `CursorStyle`, then show the custom cursor when your game
+starts:
 
 ```haxe
 import cursor.Cursor;
 import cursor.config.CursorStyle;
 
+// Call when setting up your game.
 Cursor.show();
-Cursor.cursorStyle = CursorStyle.Pointer;
-Cursor.cursorStyle = CursorStyle.Loading;
-Cursor.hide();
 ```
 
-Estilos: `Default`, `Pointer`, `Grab`, `Cross`, `Text`, `Loading`.
+Change the cursor style by assigning a `CursorStyle` value:
 
-## HaxeUI
+```haxe
+Cursor.cursorStyle = CursorStyle.Pointer;
+```
+
+The built-in styles are `Default`, `Pointer`, `Grab`, `Cross`, `Text`, and
+`Loading`. For example:
+
+```haxe
+Cursor.cursorStyle = CursorStyle.Loading;
+```
+
+## HaxeUI support
+
+The library also supports HaxeUI. When using HaxeUI, initialize it with
+`Cursor.init()` before showing the cursor:
 
 ```haxe
 Cursor.init();
 Cursor.show();
 ```
 
-## Instalação
-
-```sh
-haxelib install nice-cursor
-```
-
-No `Project.xml`:
-```xml
-<haxelib name="nice-cursor" />
-```
+These functions are available only when HaxeUI is included in your project.
